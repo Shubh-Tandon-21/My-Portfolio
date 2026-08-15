@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubh Tandon — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0D1210;
+    --bg-2: #141B18;
+    --line: rgba(231,229,220,0.10);
+    --ink: #E7E5DC;
+    --ink-dim: #9C9E96;
+    --lime: #B9FF3C; /* EDIT ME — change to: #C9A961 */
+    --periwinkle: #8C97FF; /* EDIT ME — change to: #A89B8C */
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  .serif{ font-family:'Instrument Serif', serif; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width: 900px; margin:0 auto; padding:0 28px; }
+
+  /* NAV */
+  nav{
+    position: sticky; top:0; z-index:50;
+    background: rgba(13,18,16,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .logo{ font-family:'Instrument Serif', serif; font-size:22px; font-style:italic; }
+  .logo span{ color: var(--lime); }
+  .navlinks{ display:flex; gap:28px; font-size:13.5px; }
+  .navlinks a{ color: var(--ink-dim); transition: color .2s; }
+  .navlinks a:hover{ color: var(--ink); }
+  .btn{
+    padding: 9px 18px;
+    background: var(--lime);
+    color: #0D1210;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 13.5px;
+    display:inline-block;
+    border: none;
+    cursor: pointer;
+  }
+  .btn:hover{ background: #c9ff66; }
+  .btn-ghost{
+    padding: 9px 18px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-size: 13.5px;
+  }
+  a:focus-visible, button:focus-visible{ outline: 2px solid var(--periwinkle); outline-offset: 3px; }
+
+  /* HERO */
+  .hero{
+    padding: 100px 0 70px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse 650px 380px at 90% -15%, rgba(185,255,60,0.10), transparent 60%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12.5px; color: var(--lime);
+    text-transform: uppercase; letter-spacing: 0.12em;
+    margin-bottom: 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background: var(--lime); }
+  .hero h1{
+    font-family:'Instrument Serif', serif;
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.05;
+    max-width: 700px;
+  }
+  .hero h1 em{ font-style: italic; color: var(--lime); }
+  .hero p{
+    margin-top: 20px;
+    max-width: 560px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink-dim);
+  }
+  .hero-actions{ margin-top: 32px; display:flex; gap:14px; flex-wrap:wrap; }
+
+  /* SECTIONS */
+  .section{ padding: 64px 0; border-bottom: 1px solid var(--line); }
+  .section .label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; color: var(--lime);
+    text-transform:uppercase; letter-spacing:0.1em;
+    margin-bottom: 14px; display:block;
+  }
+  .section h2{ font-family:'Instrument Serif', serif; font-size: clamp(26px,3vw,34px); margin-bottom: 28px; }
+
+  /* SKILLS */
+  .skill-grid{ display:flex; flex-wrap:wrap; gap:10px; }
+  .skill{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 9px 15px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--bg-2);
+  }
+
+  /* EDUCATION */
+  .edu-row{ display:flex; justify-content:space-between; gap:20px; padding: 18px 0; border-top: 1px solid var(--line); flex-wrap:wrap; }
+  .edu-row:first-of-type{ border-top:none; }
+  .edu-row h3{ font-size:16px; font-weight:600; margin-bottom:4px; }
+  .edu-row p{ color: var(--ink-dim); font-size:14px; }
+  .edu-row .when{ font-family:'JetBrains Mono', monospace; font-size:12.5px; color: var(--ink-dim); white-space:nowrap; }
+
+  /* PROJECTS */
+  .proj-card{
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 26px;
+    margin-bottom: 18px;
+    background: var(--bg-2);
+    transition: border-color .2s;
+  }
+  .proj-card:hover{ border-color: rgba(185,255,60,0.35); }
+  .proj-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  .proj-card h3{ font-size:19px; font-weight:600; }
+  .proj-tag{
+    font-family:'JetBrains Mono', monospace; font-size:11.5px;
+    color: var(--periwinkle); text-transform:uppercase; letter-spacing:0.06em;
+  }
+  .proj-card p{ margin-top:10px; color: var(--ink-dim); font-size:14.5px; line-height:1.6; }
+  .proj-stack{ margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+  .proj-stack span{
+    font-family:'JetBrains Mono', monospace; font-size:11.5px;
+    padding:4px 9px; border:1px solid var(--line); border-radius:3px; color: var(--ink-dim);
+  }
+  .proj-link{ margin-top:14px; display:inline-block; font-size:13.5px; color: var(--lime); border-bottom:1px solid rgba(185,255,60,0.4); }
+
+  /* LEARNING */
+  .learning-box{
+    border: 1px dashed rgba(185,255,60,0.4);
+    border-radius: 5px;
+    padding: 24px;
+    background: rgba(185,255,60,0.04);
+  }
+  .learning-box ul{ margin-top:12px; padding-left:20px; font-size:14.5px; line-height:1.8; color: var(--ink); }
+
+  /* CONTACT */
+  .contact{
+    padding: 90px 0;
+    text-align:center;
+    position:relative;
+  }
+  .contact::before{
+    content:"";
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse 600px 300px at 50% 40%, rgba(140,151,255,0.08), transparent 65%);
+  }
+  .contact h2{ font-family:'Instrument Serif', serif; font-size: clamp(28px,4vw,42px); margin-bottom:16px; position:relative; }
+  .contact p{ color: var(--ink-dim); margin-bottom:30px; position:relative; }
+  .contact-links{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; position:relative; }
+
+  footer{ padding: 36px 0; }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  footer .mono{ font-size:12px; color: var(--ink-dim); }
+
+  @media (max-width: 700px){
+    .navlinks{ display:none; }
+    .edu-row{ flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Shubh<span>.</span></div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#learning">Learning</a>
+    </div>
+    <a href="#contact" class="btn">Let's Connect</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Portfolio</div>
+    <h1>Shubh Tandon — <em>Aspiring AI/ML Engineer.</em></h1>
+    <p>B.Tech CSE student specializing in Artificial Intelligence & Machine Learning at Chandigarh University. I build real, working things — from ML fundamentals to full-stack projects — instead of just studying theory.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn">Let's Connect</a>
+      <a href="#projects" class="btn-ghost">See my work</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <span class="label">About</span>
+    <h2>Who I am</h2>
+    <!-- EDIT ME — replace this whole <p> with your own intro -->
+    <p style="max-width:640px; color:var(--ink-dim); font-size:15.5px; line-height:1.75;">
+      I'm a first-year B.Tech CSE (AI & ML) student based in Lucknow, working toward a career at a product-based company. I like learning by building — I don't just take courses, I ship things with what I learn, whether that's a certification, a small full-stack app, or a fellowship mission. Currently focused on strengthening my Python and ML fundamentals while picking up real-world execution experience through the HustleX Fellowship.
+    </p>
+    <!-- EDIT ME — add this line right below your intro -->
+    <!-- <p class="mono" style="margin-top:16px; font-size:13px; color:var(--lime);">🎧 usually building in silence, or with my own playlist on</p> -->
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <span class="label">Skills</span>
+    <h2>What I work with</h2>
+    <div class="skill-grid">
+      <div class="skill">Python</div>
+      <div class="skill">SQL</div>
+      <div class="skill">Artificial Intelligence</div>
+      <div class="skill">Machine Learning Fundamentals</div>
+      <div class="skill">HTML / CSS / JavaScript</div>
+      <div class="skill">Firebase & Firestore</div>
+      <div class="skill">Git & GitHub</div>
+      <div class="skill">Data Science Basics</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="education">
+  <div class="wrap">
+    <span class="label">Education</span>
+    <h2>Background</h2>
+    <div class="edu-row">
+      <div>
+        <h3>B.Tech, Computer Science & Engineering — AI & ML</h3>
+        <p>Chandigarh University</p>
+      </div>
+      <div class="when">2026 – 2030</div>
+    </div>
+    <div class="edu-row">
+      <div>
+        <h3>SQL Certification</h3>
+        <p>Intellipaat</p>
+      </div>
+      <div class="when">July 2026</div>
+    </div>
+    <div class="edu-row">
+      <div>
+        <h3>Introduction to AI</h3>
+        <p>Intel Digital Readiness × Chandigarh University</p>
+      </div>
+      <div class="when">May 2026</div>
+    </div>
+    <div class="edu-row">
+      <div>
+        <h3>Introduction to AI — Level 1</h3>
+        <p>Chandigarh University ACP</p>
+      </div>
+      <div class="when">2026</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <span class="label">Projects & Experience</span>
+    <h2>What I've built</h2>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <h3>The Line — Recipe Sharing Platform</h3>
+        <span class="proj-tag">Full-Stack</span>
+      </div>
+      <p>A full-stack recipe website where users can browse recipes and submit their own. Built with a Firebase/Firestore backend and a custom admin dashboard for reviewing, approving, or deleting community submissions before they go live. Deployed on Netlify and indexed on Google Search.</p>
+      <div class="proj-stack">
+        <span>HTML/CSS/JS</span>
+        <span>Firebase Auth</span>
+        <span>Firestore</span>
+        <span>Netlify</span>
+      </div>
+      <a href="https://theline-recipes.netlify.app/" class="proj-link">Live site →</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <h3>HustleX Fellowship — Cohort 1</h3>
+        <span class="proj-tag">Fellowship</span>
+      </div>
+      <p>Selected for HustleX by Hackingly — a 6-month execution fellowship built around real business missions, XP-based performance tracking, and accountability pods, rather than passive coursework.</p>
+      <div class="proj-stack">
+        <span>Execution</span>
+        <span>Ownership</span>
+        <span>Public Proof of Work</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="learning">
+  <div class="wrap">
+    <span class="label">Right now</span>
+    <h2>What I'm currently learning / building</h2>
+    <div class="learning-box">
+      <p class="mono" style="font-size:13px; color:var(--lime);">// in progress</p>
+      <ul>
+        <li>Working through the Intellipaat AI & Data Science course (iHub IIT Roorkee × Microsoft) — currently deep in Python fundamentals before moving into live ML content</li>
+        <li>Building out this portfolio and a GitHub presence to document real projects, not just credentials</li>
+        <li>Completing weekly HustleX Fellowship missions — execution, writing, and real-world problem-solving</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's connect</h2>
+    <p>Open to internships, collaboration, or just a good conversation about AI/ML and building things.</p>
+    <div class="contact-links">
+      <a href="mailto:shubhtandon64@gmail.com" class="btn">Email Me</a>
+      <a href="https://www.linkedin.com/in/shubh-tandon-5374723a9" class="btn-ghost">LinkedIn ↗</a>
+      <a href="https://github.com/Shubh-Tandon-21" class="btn-ghost">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="mono">Shubh Tandon — Portfolio, 2026</div>
+    <div class="mono">Built with AI · Personalized by hand</div>
+  </div>
+</footer>
+
+</body>
+</html>
